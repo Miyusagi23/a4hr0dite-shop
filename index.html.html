@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A4hr0d!te Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--card:rgba(18,18,22,.72);--line:#27272a;--text:#fafafa;--mute:#a1a1aa;--glow:0 0 10px #fff6,0 0 30px #fff2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:#050507;color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}
+#bg,.glow{position:fixed;z-index:0;pointer-events:none}
+#bg{inset:0;width:100%;height:100%}
+.glow{width:80vmax;height:80vmax;border-radius:50%;background:radial-gradient(circle,rgba(230,232,240,.17),transparent 65%);filter:blur(40px);animation:drift 18s ease-in-out infinite alternate}
+.g1{top:-30vmax;left:-30vmax}
+.g2{bottom:-35vmax;right:-30vmax;animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(35vw,25vh) scale(1.15)}}
+main,footer{position:relative;z-index:1}
+header{position:relative;z-index:1}
+.g2{animation-name:drift2}
+@keyframes drift2{to{transform:translate(-35vw,-25vh) scale(.9)}}
+.paused .glow{animation-play-state:paused}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wrap{width:min(1000px,100% - 32px);margin:auto}
+nav{position:sticky;top:0;z-index:5;background:#09090ba6;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0}
+.brand{font-weight:800;margin-right:auto}
+.links{display:flex;gap:18px;font-size:14px;color:var(--mute)}
+.links a:hover{color:#fff;text-shadow:var(--glow)}
+.btn,select{font:600 14px Inter,sans-serif;border-radius:8px;border:1px solid #fff;padding:9px 16px;background:#fff;color:#000;cursor:pointer;transition:.2s;display:inline-block}
+.btn:hover{box-shadow:var(--glow);transform:translateY(-2px)}
+.ghost,select{background:#121215;color:#fff;border-color:var(--line)}
+header{min-height:75vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:18px}
+h1{font-size:clamp(2.6rem,10vw,6rem);line-height:1.05;letter-spacing:-.04em;text-shadow:var(--glow)}
+header p,.card p,.mute{color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.row.left{justify-content:flex-start}
+section{padding:56px 0;scroll-margin-top:100px}
+h2{font-size:1.8rem;margin-bottom:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:24px;transition:.2s}
+.card:hover{border-color:#777;box-shadow:var(--glow)}
+.card p{font-size:14px;margin:6px 0 14px}
+.card ul{margin:0 0 14px 18px;font-size:14px;color:var(--mute)}
+.soon{border-style:dashed;opacity:.6}
+.price{font:500 1.6rem 'JetBrains Mono',monospace}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-size:14px;color:var(--mute)}
+dialog{background:#121215;color:var(--text);border:1px solid var(--line);padding:22px;width:min(440px,100% - 24px);border-radius:14px;margin:auto;max-height:90dvh}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+#cart{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:14px 0 0 14px;width:min(380px,100%)}
+#cart[open]{animation:slide .25s ease-out}
+@keyframes slide{from{transform:translateX(100%)}}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+input,textarea{width:100%;background:#09090b;color:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;margin:4px 0 12px}
+#toast{position:fixed;inset:auto 0 20px;margin:0 auto;width:max-content;background:#fff;color:#000;border:0;border-radius:8px;padding:8px 16px;font-weight:600}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="glow g1" aria-hidden="true"></div>
+<div class="glow g2" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><div class="wrap">
+  <a class="brand" href="#home">A4hr0d!te Shop</a>
+  <div class="links"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#contact">Contact</a><a href="#faq">FAQ</a></div>
+  <select id="cur" aria-label="Currency"><option value="THB">THB ฿</option><option value="USD">USD $</option><option value="EUR">EUR €</option></select>
+  <button class="btn ghost" data-act="cart" aria-label="Open cart">🛒 <span id="badge">0</span></button>
+</div></nav>
+
+<main class="wrap">
+<header id="home">
+  <h1>A4hr0d!te Shop</h1>
+  <p>Digital services &amp; custom Discord setups by Miyusagi / Ren aka r4nny666</p>
+  <div class="row"><a class="btn" href="#shop">Browse Shop</a><a class="btn ghost" href="YOUR_DISCORD_INVITE_LINK" target="_blank" rel="noopener">Join Discord</a></div>
+</header>
+
+<section id="shop"><h2>Shop</h2><div class="grid">
+  <article class="card">
+    <h3>Clone Discord Server</h3>
+    <p>For a server you own or have permission to copy.</p>
+    <ul><li>Channels</li><li>Roles</li><li>Permissions</li><li>Categories setup</li></ul>
+    <div class="price" data-price></div>
+    <p>Final pricing may adjust by region.</p>
+    <div class="row left"><button class="btn" data-act="add">Add to Cart</button><button class="btn ghost" data-act="buy">Buy Now</button></div>
+  </article>
+  <article class="card soon"><h3>Coming Soon</h3><p>A new service is on the way.</p></article>
+  <article class="card soon"><h3>Coming Soon</h3><p>More to be announced on Discord.</p></article>
+</div></section>
+
+<section id="contact"><h2>Contact</h2><div class="grid">
+  <div class="card"><h3>DM Owner (m1yusagi)</h3><p>DM for any inquiries or custom orders.</p><button class="btn" data-act="copyname">Copy username</button></div>
+  <div class="card"><h3>Join Discord Server</h3><p>Open a ticket and follow shop updates.</p><a class="btn" href="YOUR_DISCORD_INVITE_LINK" target="_blank" rel="noopener">Join Discord Server</a></div>
+</div></section>
+
+<section id="faq"><h2>FAQ</h2>
+  <details><summary>How do I order?</summary><p class="mute">Add the service to your cart, check out, then send the copied order summary by DM or Discord ticket.</p></details>
+  <details><summary>Do I pay on this website?</summary><p class="mute">No. Payment is arranged with the owner on Discord.</p></details>
+  <details><summary>Why can the price differ?</summary><p class="mute">USD and EUR are estimates, and final pricing may adjust by region.</p></details>
+</section>
+</main>
+<footer>A4hr0d!te Shop by Miyusagi / Ren (r4nny666)<br><button class="btn ghost" data-act="motion">Pause motion</button></footer>
+
+<dialog id="cart" aria-label="Cart">
+  <div class="head"><h3>Your cart</h3><button class="btn ghost" data-act="close">Close</button></div>
+  <div id="items"></div>
+</dialog>
+
+<dialog id="checkout" aria-label="Checkout">
+  <div class="head"><h3>Checkout</h3><button class="btn ghost" data-act="close">Close</button></div>
+  <p id="summary"></p>
+  <p class="mute">Send your order to <b>m1yusagi</b></p>
+  <button class="btn ghost" data-act="copyname">Copy username</button>
+  <form id="form" style="margin-top:14px">
+    <label>Your Discord username<input id="user" required maxlength="40"></label>
+    <label>Server notes (optional)<textarea id="notes" rows="3" maxlength="500"></textarea></label>
+    <button class="btn">Create order summary</button>
+  </form>
+  <div id="done" hidden>
+    <p style="margin-top:14px">Your order summary is ready. It has not been sent yet: copy it and send it by DM or Discord ticket.</p>
+    <textarea id="order" rows="7" readonly></textarea>
+    <div class="row left"><button class="btn" data-act="copyorder">Copy order</button><a class="btn ghost" href="YOUR_DISCORD_INVITE_LINK" target="_blank" rel="noopener">Join Discord Server</a></div>
+  </div>
+</dialog>
+<div id="toast" popover="manual" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const BASE = 40; // price in THB
+// Fixed rates: edit these when exchange rates move
+const RATES = { THB: ['฿', 1], USD: ['$', 1.15 / 40], EUR: ['€', 1.05 / 40] };
+let qty = 0, timer;
+
+const money = thb => {
+  const cur = $('cur').value, [sign, rate] = RATES[cur];
+  return (cur === 'THB' ? '' : '~') + sign + (thb * rate).toFixed(cur === 'THB' ? 0 : 2);
+};
+
+function render() {
+  $('badge').textContent = qty;
+  document.querySelector('[data-price]').textContent = money(BASE);
+  $('items').innerHTML = qty
+    ? `<p>Clone Discord Server</p>
+       <div class="row left"><button class="btn ghost" data-act="less" aria-label="Decrease">−</button><b>${qty}</b><button class="btn ghost" data-act="add" aria-label="Increase">+</button></div>
+       <p class="price" style="margin:16px 0">Subtotal ${money(BASE * qty)}</p>
+       <button class="btn" data-act="go">Proceed to Checkout</button>`
+    : '<p class="mute">Your cart is empty. Add a service from the shop.</p>';
+  $('summary').textContent = `Clone Discord Server × ${qty}: ${money(BASE * qty)}`;
+}
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  if (t.showPopover) { try { t.hidePopover(); } catch {} t.showPopover(); }
+  clearTimeout(timer);
+  timer = setTimeout(() => t.hidePopover?.(), 2500);
+}
+
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast('Copied'); }
+  catch { toast('Copy failed. Select and copy by hand: m1yusagi'); }
+}
+
+function openCheckout() {
+  $('cart').close();
+  $('form').hidden = false; $('done').hidden = true;
+  $('checkout').showModal();
+}
+
+const actions = {
+  cart: () => $('cart').showModal(),
+  close: el => el.closest('dialog').close(),
+  add: () => { qty++; render(); toast('Cart updated'); },
+  less: () => { qty--; render(); },
+  buy: () => { qty = qty || 1; render(); openCheckout(); },
+  go: openCheckout,
+  copyname: () => copy('m1yusagi'),
+  copyorder: () => copy($('order').value),
+  motion: el => {
+    paused = document.body.classList.toggle('paused');
+    el.textContent = paused ? 'Resume motion' : 'Pause motion';
+  }
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (el) actions[el.dataset.act](el);
+});
+$('cur').onchange = render;
+$('form').onsubmit = e => {
+  e.preventDefault();
+  $('order').value = `A4hr0d!te Shop order\nBuyer: ${$('user').value.trim()}\nItem: Clone Discord Server × ${qty}\nTotal: ${money(BASE * qty)} (base ${BASE * qty} THB)\nNotes: ${$('notes').value.trim() || '-'}`;
+  $('form').hidden = true; $('done').hidden = false;
+};
+render();
+
+// Drifting particles, connecting lines, gentle mouse push
+const c = $('bg'), x = c.getContext('2d');
+let dots = [], paused = false, mouse = null;
+function resize() {
+  c.width = innerWidth; c.height = innerHeight;
+  dots = Array.from({length: 70}, () => ({
+    x: Math.random() * c.width, y: Math.random() * c.height,
+    dx: (Math.random() - .5) * .9, dy: (Math.random() - .5) * .9,
+    r: 1 + Math.random() * 1.6
+  }));
+}
+const wrap = (v, max) => (v + max) % max;
+function loop() {
+  x.clearRect(0, 0, c.width, c.height);
+  dots.forEach((p, i) => {
+    if (!paused) {
+      p.x = wrap(p.x + p.dx, c.width); p.y = wrap(p.y + p.dy, c.height);
+      if (mouse) {
+        const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (d > 0 && d < 140) {
+          const push = (1 - d / 140) * 1.5;
+          p.x += (p.x - mouse.x) / d * push; p.y += (p.y - mouse.y) / d * push;
+        }
+      }
+    }
+    x.fillStyle = 'rgba(235,238,245,.8)';
+    x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI * 2); x.fill();
+    for (let j = i + 1; j < dots.length; j++) {
+      const q = dots[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+      if (d < 130) {
+        x.strokeStyle = `rgba(255,255,255,${.28 * (1 - d / 130)})`;
+        x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(loop);
+}
+addEventListener('pointermove', e => mouse = {x: e.clientX, y: e.clientY});
+addEventListener('pointerup', e => { if (e.pointerType === 'touch') mouse = null; });
+document.documentElement.addEventListener('pointerleave', () => mouse = null);
+addEventListener('resize', resize);
+resize();
+loop();
+</script>
+</body>
+</html>
